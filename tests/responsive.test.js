@@ -46,6 +46,7 @@ test('mobile menu exposes every destination without hiding navigation unconditio
 
 test('interactive controls keep at least 44px touch targets', () => {
   for (const selector of [
+    '.theme-toggle',
     '.nav-toggle',
     '.btn',
     '.nav-link',
@@ -60,11 +61,20 @@ test('interactive controls keep at least 44px touch targets', () => {
   ]) {
     assert.ok(minHeightOf(selector) >= 44, `${selector} is below 44px`);
   }
-  for (const selector of ['.nav-toggle', '.console-tab', '.btn-text-xs', '.sim-rundown-remove', '.btn-copy']) {
+  for (const selector of ['.theme-toggle', '.nav-toggle', '.console-tab', '.btn-text-xs', '.sim-rundown-remove', '.btn-copy']) {
     const value = ruleFor(selector).match(/min-width:\s*(\d+)px/);
     assert.ok(value && Number(value[1]) >= 44, `${selector} must be at least 44px wide`);
   }
   assert.ok(!/(^|\s)height:\s*44px/m.test(ruleFor('.console-input')));
+});
+
+test('dual theme toggle and 3-zone header layout are wired safely', () => {
+  assert.ok(html.includes("zzdree-theme"));
+  assert.match(html, /id="theme-toggle"[^>]*aria-label="Aktifkan mode terang"/);
+  assert.ok(css.includes('grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr)'));
+  assert.ok(css.includes('html.light'));
+  assert.ok(app.includes('function setupTheme()'));
+  assert.ok(app.includes("zzdree-theme"));
 });
 
 test('narrow and zoomed viewports cannot force the simulator to overflow', () => {

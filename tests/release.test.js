@@ -275,3 +275,22 @@ test('a newer release selects its own named checksum without claiming snapshot v
   assert.equal(result.verified, false);
   assert.equal(result.release.asset, name);
 });
+
+test('release controller falls back to worker latest sha256 endpoint when GitHub API fails', async () => {
+  const calls = [];
+  const controller = contract.createReleaseController('banklycs', {
+    fetchJson(url) {
+      calls.push(url);
+      if (url === project.apiUrl) throw new Error('HTTP 403');
+      if (url === project.workerLatestUrl) return workerInstallerChecksum;
+      throw new Error(`unexpected URL: ${url}`);
+    },
+    apply() {}
+  });
+  const result = await controller.load();
+  assert.deepEqual(calls, [project.apiUrl, project.workerLatestUrl]);
+  assert.equal(result.status, 'ready');
+  assert.equal(result.source, 'snapshot');
+  assert.equal(result.verified, true);
+  assert.equal(result.release.asset, fallback.asset);
+});

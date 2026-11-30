@@ -138,6 +138,8 @@
   const el = {
     siteHeader: document.querySelector('.site-header'),
     navToggle: document.getElementById('nav-toggle'),
+    themeToggle: document.getElementById('theme-toggle'),
+    themeIcon: document.getElementById('theme-icon'),
     search: document.getElementById('sim-search-input'),
     clearSearch: document.getElementById('sim-clear-btn'),
     tabs: document.querySelectorAll('.console-tab'),
@@ -296,18 +298,47 @@
     }).load();
   }
 
+  function setupTheme() {
+    const toggle = el.themeToggle;
+    const icon = el.themeIcon;
+    const root = document.documentElement;
+    if (!toggle) return;
+
+    function syncButton() {
+      const isLight = root.classList.contains('light');
+      if (icon) icon.textContent = isLight ? '☾' : '☀';
+      toggle.setAttribute('aria-label', isLight ? 'Aktifkan mode gelap' : 'Aktifkan mode terang');
+    }
+
+    syncButton();
+
+    toggle.addEventListener('click', () => {
+      const nextLight = !root.classList.contains('light');
+      root.classList.toggle('light', nextLight);
+      root.classList.toggle('dark', !nextLight);
+      try {
+        window.localStorage.setItem('zzdree-theme', nextLight ? 'light' : 'dark');
+      } catch (error) {
+        showToast(`Tema diubah untuk sesi ini (${error.message}).`);
+      }
+      syncButton();
+    });
+  }
+
   function setupNav() {
     if (!el.navToggle || !el.siteHeader) return;
 
-    const mobile = window.matchMedia && window.matchMedia('(max-width: 768px)');
+    const mobile = window.matchMedia && window.matchMedia('(max-width: 1140px)');
     if (!mobile) return;
 
     const label = el.navToggle.querySelector('.nav-toggle-label');
 
     function setOpen(open) {
-      el.siteHeader.dataset.navOpen = String(Boolean(open));
-      el.navToggle.setAttribute('aria-expanded', String(Boolean(open)));
-      if (label) label.textContent = open ? 'Tutup' : 'Menu';
+      const next = Boolean(open);
+      el.siteHeader.dataset.navOpen = String(next);
+      el.navToggle.setAttribute('aria-expanded', String(next));
+      el.navToggle.setAttribute('aria-label', next ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+      if (label) label.textContent = next ? 'Tutup' : 'Menu';
     }
 
     setOpen(false);
@@ -320,6 +351,12 @@
       link.addEventListener('click', () => {
         if (mobile.matches) setOpen(false);
       });
+    });
+
+    document.addEventListener('click', (event) => {
+      if (el.siteHeader.dataset.navOpen === 'true' && !el.siteHeader.contains(event.target)) {
+        setOpen(false);
+      }
     });
 
     document.addEventListener('keydown', (event) => {
@@ -787,6 +824,7 @@
   }
 
   function init() {
+    setupTheme();
     setupNav();
     setupScrollReveals();
     setupAnimatedCounters();

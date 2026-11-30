@@ -12,6 +12,7 @@
       repo: 'zzdevxx/banklycs',
       apiUrl: 'https://api.github.com/repos/zzdevxx/banklycs/releases/latest',
       dbApiUrl: 'https://api.github.com/repos/zzdevxx/banklycs/releases/tags/v2.6',
+      workerLatestUrl: 'https://zzdree.my.id/banklycs/sha256',
       fallback: {
         tag: 'v2.7',
         version: '2.7.0',
@@ -217,6 +218,7 @@
         apply({ status: 'loading', source: 'loading', message: 'Memuat metadata rilis dari GitHub dan portal...' });
 
         let apiRelease = null;
+        let checksumPayload = null;
         let failure = null;
         try {
           apiRelease = await fetchJson(releaseApiUrl);
@@ -225,8 +227,32 @@
         }
         if (requestId !== generation) return { stale: true };
 
-        let checksumPayload = null;
-        if (apiRelease && typeof apiRelease.tag_name === 'string') {
+        if (!apiRelease && options.type !== 'database' && project.workerLatestUrl) {
+          try {
+            const workerPayload = await fetchJson(project.workerLatestUrl);
+            if (requestId !== generation) return { stale: true };
+            if (workerPayload && typeof workerPayload.tag === 'string' && Array.isArray(workerPayload.assets)) {
+              apiRelease = {
+                tag_name: workerPayload.tag,
+                assets: workerPayload.assets
+                  .filter((item) => item && typeof item.name === 'string')
+                  .map((item) => ({
+                    name: item.name,
+                    size: item.size,
+                    browser_download_url: buildUrls(projectKey, workerPayload.tag, item.name).assetPage
+                  }))
+              };
+              checksumPayload = workerPayload;
+              failure = null;
+            }
+          } catch (workerError) {
+            if (requestId !== generation) return { stale: true };
+            failure = failure || (workerError && workerError.message ? workerError.message : 'portal gagal');
+          }
+        }
+        if (requestId !== generation) return { stale: true };
+
+        if (!checksumPayload && apiRelease && typeof apiRelease.tag_name === 'string') {
           const urls = buildUrls(projectKey, apiRelease.tag_name, 'placeholder');
           try {
             checksumPayload = await fetchJson(urls.checksum);
