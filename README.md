@@ -4,14 +4,14 @@ Portal unduhan resmi dan simulator browser untuk proyek [Banklycs](https://githu
 
 - Portal utama: [https://zzdree.my.id/banklycs/](https://zzdree.my.id/banklycs/)
 - Origin GitHub Pages: [https://zzdevxx.github.io/banklycs-download/](https://zzdevxx.github.io/banklycs-download/)
-- Hub portofolio: [https://zzdree.my.id/](https://zzdree.my.id/)
+- Hub portofolio: [https://zzdree.my.id/home](https://zzdree.my.id/home)
 
 ## Fitur Halaman
 
 - Live Simulator Console: simulator langsung di browser untuk mencari lagu, filter kategori, dan melihat pratinjau slide panggung 16:9 widescreen dengan kode warna ProPresenter 7.
 - Rundown Builder & Ekspor WA: penyusunan daftar lagu ibadah interaktif serta ekspor format WhatsApp ke clipboard.
-- Sinkronisasi Rilis Otomatis: membaca `database/db_manifest.json` dan GitHub Releases terbaru `zzdevxx/banklycs` secara progresif dengan nilai fallback terverifikasi.
-- Pusat Download (Hub): tautan halaman GitHub Release dan direct download untuk installer v2.7 serta database mandiri `banklycs.db` (111.144.960 byte), dan perintah kloning Git.
+- Sinkronisasi Rilis Otomatis: `release.js` mengambil metadata rilis installer dan database dari GitHub Releases API (`zzdevxx/banklycs`) serta memverifikasi checksum SHA-256 melalui `https://zzdree.my.id/banklycs/sha256` dengan nilai fallback terverifikasi.
+- Pusat Download (Hub): tautan halaman GitHub Release dan direct download untuk installer `Banklycs-Setup-2.7.0.exe` (v2.7) serta aset database `database_2026-11-12_14-55-47.db` (v2.6, 111.144.960 byte), dan perintah kloning Git.
 - Panduan Cepat & FAQ: langkah penggunaan untuk operator proyektor, kompatibilitas Windows 10/11, ProPresenter 7, dan penggunaan offline.
 
 ## Standar Desain (Antislop & Aksesibilitas)

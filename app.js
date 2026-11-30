@@ -390,7 +390,7 @@
     const startTime = performance.now();
 
     function update(now) {
-      const elapsed = now - startTime;
+      const elapsed = Math.max(0, now - startTime);
       const progress = Math.min(elapsed / duration, 1);
       const current = Math.round(target * (progress * (2 - progress)));
       node.textContent = current.toLocaleString('id-ID');

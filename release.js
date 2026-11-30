@@ -6,19 +6,6 @@
   'use strict';
 
   const PROJECTS = {
-    zzluxora: {
-      slug: 'zzluxora',
-      name: 'ZZLUXORA',
-      repo: 'zzdevxx/zzluxora',
-      apiUrl: 'https://api.github.com/repos/zzdevxx/zzluxora/releases/latest',
-      fallback: {
-        tag: 'v10.1',
-        version: '10.1.0',
-        asset: 'ZZLUXORA-Setup-10.1.0.exe',
-        size: 80544241,
-        sha256: '03fdef2953395d1713a3b0c45b6d186b91342693981565dce67ad474611f3508'
-      }
-    },
     banklycs: {
       slug: 'banklycs',
       name: 'Banklycs',
