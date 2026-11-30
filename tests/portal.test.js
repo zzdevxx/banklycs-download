@@ -71,3 +71,17 @@ test('accessibility baseline is present', () => {
   assert.match(css, /prefers-reduced-motion/);
   assert.match(css, /tabular-num/);
 });
+
+test('home navigation, typography, glass craft, and GPU motion contracts hold', () => {
+  assert.match(html, /<a href="https:\/\/zzdree\.my\.id\/home" class="btn btn-outline btn-sm">Home<\/a>/);
+  assert.match(html, /<a href="https:\/\/zzdree\.my\.id\/home" class="footer-link">Home<\/a>/);
+  assert.ok(!html.includes('Hub /home'));
+  assert.ok(html.includes('Plus+Jakarta+Sans'));
+  assert.ok(html.includes('JetBrains+Mono'));
+  assert.ok(css.includes('"Plus Jakarta Sans"'));
+  assert.ok(css.includes('"JetBrains Mono"'));
+  assert.ok(!/transition\s*:\s*all\b/i.test(css), 'must not use transition: all');
+  assert.ok(css.includes('backdrop-filter: blur(14px) saturate(140%)'));
+  assert.ok(css.includes('cubic-bezier(0.22, 1, 0.36, 1)'));
+});
+

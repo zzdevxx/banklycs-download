@@ -380,15 +380,30 @@
     const reveals = document.querySelectorAll('.reveal-on-scroll');
     if (!reveals.length) return;
 
+    const heroReveal = document.querySelector('.hero-content.reveal-on-scroll');
+    if (heroReveal) {
+      heroReveal.classList.add('is-revealed');
+    }
+
     if (!('IntersectionObserver' in window) || reducedMotion()) {
       reveals.forEach((node) => node.classList.add('is-revealed'));
       return;
     }
 
+    document.querySelectorAll('.feature-asymmetric-grid, .comparison-grid, .download-grid, .steps-grid').forEach((grid) => {
+      const items = grid.querySelectorAll('.reveal-on-scroll');
+      items.forEach((item, index) => {
+        item.style.setProperty('--reveal-delay', `${Math.min(index, 4) * 70}ms`);
+      });
+    });
+
     const observer = new IntersectionObserver((entries, activeObserver) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
         entry.target.classList.add('is-revealed');
+        entry.target.addEventListener('transitionend', () => {
+          entry.target.style.removeProperty('--reveal-delay');
+        }, { once: true });
         activeObserver.unobserve(entry.target);
       });
     }, {
@@ -396,7 +411,9 @@
       rootMargin: '0px 0px -30px 0px'
     });
 
-    reveals.forEach((node) => observer.observe(node));
+    reveals.forEach((node) => {
+      if (node !== heroReveal) observer.observe(node);
+    });
   }
 
   function setupAnimatedCounters() {
