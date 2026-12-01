@@ -43,8 +43,8 @@ test('installer and database expose release page plus direct download', () => {
 
 test('simulator uses native controls, honest simulation, and storage fallback', () => {
   assert.ok(app.includes("document.createElement('button')"));
-  assert.ok(app.includes('SIMULASI BROWSER'));
-  assert.ok(app.includes('salin manual'));
+  assert.ok(app.includes('BROWSER SIMULATION'));
+  assert.ok(app.includes('Copy it manually'));
   assert.ok(app.includes('localStorage'));
   assert.ok(!/catch\s*\(\s*\)\s*\{\s*\/\//.test(app));
 });
@@ -73,7 +73,9 @@ test('accessibility baseline is present', () => {
 });
 
 test('home navigation, typography, glass craft, and GPU motion contracts hold', () => {
+  assert.match(html, /<html lang="en">/);
   assert.match(html, /<a href="https:\/\/zzdree\.my\.id\/home" class="btn btn-outline btn-sm">Home<\/a>/);
+  assert.match(html, /<a href="#download" class="btn btn-primary btn-sm">Download<\/a>/);
   assert.match(html, /<a href="https:\/\/zzdree\.my\.id\/home" class="footer-link">Home<\/a>/);
   assert.ok(!html.includes('Hub /home'));
   assert.ok(html.includes('Plus+Jakarta+Sans'));

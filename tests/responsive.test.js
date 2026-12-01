@@ -70,7 +70,7 @@ test('interactive controls keep at least 44px touch targets', () => {
 
 test('dual theme toggle and 3-zone header layout are wired safely', () => {
   assert.ok(html.includes("zzdree-theme"));
-  assert.match(html, /id="theme-toggle"[^>]*aria-label="Aktifkan mode terang"/);
+  assert.match(html, /id="theme-toggle"[^>]*aria-label="Switch to light mode"/);
   assert.ok(css.includes('grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr)'));
   assert.ok(css.includes('html.light'));
   assert.ok(app.includes('function setupTheme()'));

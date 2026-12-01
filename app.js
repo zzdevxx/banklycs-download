@@ -6,7 +6,7 @@
   const STORAGE_KEY = 'banklycs_demo_rundown';
   const DIRECT_BASE = 'https://zzdree.my.id/banklycs/download/';
 
-  // Cuplikan ini disalin dari kolom content database rilis v2.6, bukan teks rekaan.
+  // Samples come from the v2.6 release database, not invented lyrics.
   const SAMPLE_SONGS = [
     {
       id: 'amazing-grace',
@@ -183,20 +183,20 @@
   }
 
   function formatBytes(value) {
-    if (!Number.isFinite(Number(value))) return 'tidak tersedia';
-    return `${new Intl.NumberFormat('id-ID').format(Number(value))} byte`;
+    if (!Number.isFinite(Number(value))) return 'unavailable';
+    return `${new Intl.NumberFormat('en-US').format(Number(value))} bytes`;
   }
 
   function sourceLabel(result, prefix) {
-    if (!result) return `${prefix}: menunggu metadata`;
-    if (result.status === 'loading') return `${prefix}: menunggu metadata`;
-    if (result.source === 'fallback') return `${prefix}: snapshot rilis publik terverifikasi`;
-    if (result.verified) return `${prefix}: GitHub API dan portal, checksum cocok`;
-    return `${prefix}: GitHub API, checksum belum cocok dengan snapshot`;
+    if (!result) return `${prefix}: waiting for metadata`;
+    if (result.status === 'loading') return `${prefix}: waiting for metadata`;
+    if (result.source === 'fallback') return `${prefix}: verified public release snapshot`;
+    if (result.verified) return `${prefix}: GitHub API and portal, checksums match`;
+    return `${prefix}: GitHub API, checksum does not match the snapshot`;
   }
 
   function resultMessage(result, prefix) {
-    if (!result) return `${prefix}: menunggu metadata`;
+    if (!result) return `${prefix}: waiting for metadata`;
     if (result.status === 'loading') return `${prefix}: ${result.message}`;
     return `${prefix}: ${result.message}`;
   }
@@ -234,9 +234,9 @@
     const release = result.release;
     if (!release) return;
 
-    setText('dl-installer-version', `Versi rilis: ${release.tag}`);
-    setText('dl-installer-asset', `Berkas: ${release.asset}`);
-    setText('dl-installer-size', `Ukuran: ${formatBytes(release.size)}`);
+    setText('dl-installer-version', `Release version: ${release.tag}`);
+    setText('dl-installer-asset', `File: ${release.asset}`);
+    setText('dl-installer-size', `Size: ${formatBytes(release.size)}`);
     setText('dl-installer-sha', `SHA-256: ${release.sha256}`);
     setHref('dl-installer-release', release.githubRelease, 'https://github.com/zzdevxx/banklycs/releases/tag/');
     setHref('dl-installer-direct', release.direct, DIRECT_BASE);
@@ -249,9 +249,9 @@
     const release = result.release;
     if (!release) return;
 
-    setText('dl-db-size', `Ukuran: ${formatBytes(release.size)}`);
+    setText('dl-db-size', `Size: ${formatBytes(release.size)}`);
     setText('dl-db-version', `Manifest: ${release.version}`);
-    setText('dl-db-asset', `Berkas: ${release.asset}`);
+    setText('dl-db-asset', `File: ${release.asset}`);
     setText('dl-db-sha', `SHA-256: ${release.sha256}`);
     setHref('dl-db-release', release.githubRelease, 'https://github.com/zzdevxx/banklycs/releases/tag/');
     setHref('dl-db-direct', release.direct, DIRECT_BASE);
@@ -279,13 +279,13 @@
         status: 'fallback',
         source: 'fallback',
         verified: false,
-        message: 'Kontrak metadata tidak dimuat. Nilai statis rilis publik tetap ditampilkan.'
+        message: 'The release metadata contract did not load. Static public release details remain available.'
       });
       applyDatabaseRelease({
         status: 'fallback',
         source: 'fallback',
         verified: false,
-        message: 'Kontrak metadata tidak dimuat. Nilai statis database tetap ditampilkan.'
+        message: 'The release metadata contract did not load. Static database details remain available.'
       });
       return;
     }
@@ -307,7 +307,7 @@
     function syncButton() {
       const isLight = root.classList.contains('light');
       if (icon) icon.textContent = isLight ? '☾' : '☀';
-      toggle.setAttribute('aria-label', isLight ? 'Aktifkan mode gelap' : 'Aktifkan mode terang');
+      toggle.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
     }
 
     syncButton();
@@ -319,7 +319,7 @@
       try {
         window.localStorage.setItem('zzdree-theme', nextLight ? 'light' : 'dark');
       } catch (error) {
-        showToast(`Tema diubah untuk sesi ini (${error.message}).`);
+        showToast(`Theme changed for this session (${error.message}).`);
       }
       syncButton();
     });
@@ -337,8 +337,8 @@
       const next = Boolean(open);
       el.siteHeader.dataset.navOpen = String(next);
       el.navToggle.setAttribute('aria-expanded', String(next));
-      el.navToggle.setAttribute('aria-label', next ? 'Tutup menu navigasi' : 'Buka menu navigasi');
-      if (label) label.textContent = next ? 'Tutup' : 'Menu';
+      el.navToggle.setAttribute('aria-label', next ? 'Close navigation menu' : 'Open navigation menu');
+      if (label) label.textContent = next ? 'Close' : 'Menu';
     }
 
     setOpen(false);
@@ -422,7 +422,7 @@
 
     if (!('IntersectionObserver' in window) || reducedMotion()) {
       counters.forEach((node) => {
-        node.textContent = Number(node.dataset.target || 0).toLocaleString('id-ID');
+        node.textContent = Number(node.dataset.target || 0).toLocaleString('en-US');
       });
       return;
     }
@@ -447,11 +447,11 @@
       const elapsed = Math.max(0, now - startTime);
       const progress = Math.min(elapsed / duration, 1);
       const current = Math.round(target * (progress * (2 - progress)));
-      node.textContent = current.toLocaleString('id-ID');
+      node.textContent = current.toLocaleString('en-US');
       if (progress < 1) {
         requestAnimationFrame(update);
       } else {
-        node.textContent = target.toLocaleString('id-ID');
+        node.textContent = target.toLocaleString('en-US');
       }
     }
 
@@ -463,7 +463,7 @@
     try {
       saved = window.localStorage.getItem(STORAGE_KEY);
     } catch (error) {
-      state.storageNotice = `Penyimpanan lokal diblokir (${error.message}). Simulator tetap bekerja tanpa rundown tersimpan.`;
+      state.storageNotice = `Local storage is blocked (${error.message}). The simulator will work without a saved rundown.`;
       return;
     }
 
@@ -473,12 +473,12 @@
     try {
       parsed = JSON.parse(saved);
     } catch (error) {
-      state.storageNotice = `Rundown lokal rusak (${error.message}). Simulator memakai rundown kosong.`;
+      state.storageNotice = `The saved rundown is invalid (${error.message}). The simulator will use an empty rundown.`;
       return;
     }
 
     if (!Array.isArray(parsed)) {
-      state.storageNotice = 'Format rundown lokal tidak dikenal. Simulator memakai rundown kosong.';
+      state.storageNotice = 'The saved rundown format is not recognized. The simulator will use an empty rundown.';
       return;
     }
 
@@ -499,7 +499,7 @@
       state.storageNotice = '';
       state.storageWarningShown = false;
     } catch (error) {
-      state.storageNotice = `Rundown tidak disimpan di browser (${error.message}).`;
+      state.storageNotice = `The rundown was not saved in the browser (${error.message}).`;
       if (!state.storageWarningShown) {
         showToast(state.storageNotice);
         state.storageWarningShown = true;
@@ -516,13 +516,13 @@
       return !state.searchQuery || haystack.includes(state.searchQuery);
     });
 
-    if (el.songCount) el.songCount.textContent = `${filtered.length} lagu`;
+    if (el.songCount) el.songCount.textContent = `${filtered.length} ${filtered.length === 1 ? 'song' : 'songs'}`;
     el.songs.replaceChildren();
 
     if (!filtered.length) {
       const empty = document.createElement('p');
       empty.className = 'sim-empty';
-      empty.textContent = 'Tidak ada lagu yang cocok dengan pencarian.';
+      empty.textContent = 'No songs match your search.';
       el.songs.appendChild(empty);
       return;
     }
@@ -563,7 +563,7 @@
     if (!song || !song.slides.length) {
       const empty = document.createElement('p');
       empty.className = 'canvas-empty-state';
-      empty.textContent = 'Pilih lagu dari Library untuk melihat pratinjau slide.';
+      empty.textContent = 'Select a song from the library to preview its slides.';
       el.canvas.appendChild(empty);
       return;
     }
@@ -621,7 +621,7 @@
     if (!state.rundown.length) {
       const empty = document.createElement('p');
       empty.className = 'sim-empty';
-      empty.textContent = 'Rundown kosong. Pilih lagu dari Library lalu tambahkan.';
+      empty.textContent = 'Your rundown is empty. Select a song from the library and add it.';
       el.rundown.appendChild(empty);
       return;
     }
@@ -642,8 +642,8 @@
       const remove = document.createElement('button');
       remove.type = 'button';
       remove.className = 'sim-rundown-remove';
-      remove.textContent = 'Hapus';
-      remove.setAttribute('aria-label', `Hapus ${song.title} dari rundown`);
+      remove.textContent = 'Remove';
+      remove.setAttribute('aria-label', `Remove ${song.title} from the rundown`);
       remove.addEventListener('click', () => removeFromRundown(index));
 
       row.append(item, remove);
@@ -656,7 +656,7 @@
     state.activeSlideIndex = 0;
     if (el.inspectorCategory) el.inspectorCategory.textContent = song.category;
     if (el.inspectorTitle) el.inspectorTitle.textContent = song.title;
-    if (el.inspectorArtist) el.inspectorArtist.textContent = `Artis / buku: ${song.artist} | Sampel database: ${song.filename}`;
+    if (el.inspectorArtist) el.inspectorArtist.textContent = `Artist / book: ${song.artist} | Database sample: ${song.filename}`;
     if (el.add) el.add.disabled = false;
     renderSongs();
     renderSlideCanvas();
@@ -664,20 +664,20 @@
 
   function addToRundown(song) {
     if (state.rundown.some((item) => item.id === song.id)) {
-      showToast(`${song.title} sudah ada di rundown.`);
+      showToast(`${song.title} is already in the rundown.`);
       return;
     }
     state.rundown.push(song);
     saveRundown();
     renderRundown();
-    showToast(`${song.title} ditambahkan ke rundown simulasi.`);
+    showToast(`${song.title} was added to the simulated rundown.`);
   }
 
   function removeFromRundown(index) {
     const removed = state.rundown.splice(index, 1);
     saveRundown();
     renderRundown();
-    if (removed.length) showToast(`${removed[0].title} dihapus dari rundown simulasi.`);
+    if (removed.length) showToast(`${removed[0].title} was removed from the simulated rundown.`);
   }
 
   async function copyWithFallback(text, successMessage) {
@@ -699,7 +699,7 @@
     }
 
     if (!el.copyFallback) {
-      showToast(`Clipboard tidak tersedia${clipboardError}. Kolom cadangan tidak ditemukan.`);
+      showToast(`Clipboard unavailable${clipboardError}. The fallback field could not be found.`);
       return false;
     }
 
@@ -707,29 +707,29 @@
     el.copyFallback.value = text;
     el.copyFallback.focus();
     el.copyFallback.select();
-    showToast(`Clipboard tidak tersedia${clipboardError}. Teks dipilih di kolom cadangan, salin manual dengan Ctrl+C.`);
+    showToast(`Clipboard unavailable${clipboardError}. Text is selected in the fallback field. Copy it manually with Ctrl+C.`);
     return false;
   }
 
   function buildRundownText() {
-    const date = new Date().toLocaleDateString('id-ID', {
+    const date = new Date().toLocaleDateString('en-US', {
       weekday: 'long',
       day: 'numeric',
       month: 'long',
       year: 'numeric'
     });
     const lines = [
-      '*RUNDOWN LAGU IBADAH*',
-      `Tanggal: ${date}`,
-      'Sumber: SIMULASI BROWSER Banklycs',
-      'Tidak ada perubahan pada ProPresenter.',
+      '*SERVICE SONG RUNDOWN*',
+      `Date: ${date}`,
+      'Source: Banklycs BROWSER SIMULATION',
+      'No changes were made to ProPresenter.',
       '------------------------------------'
     ];
     state.rundown.forEach((song, index) => {
       lines.push(`${index + 1}. *${song.title}* (${song.artist})`);
     });
     lines.push('------------------------------------');
-    lines.push('Susunan ini siap disalin ke WhatsApp.');
+    lines.push('This rundown is ready to copy to WhatsApp.');
     return lines.join('\n');
   }
 
@@ -774,27 +774,27 @@
         state.rundown = [];
         saveRundown();
         renderRundown();
-        showToast('Rundown simulasi dikosongkan.');
+        showToast('The simulated rundown was cleared.');
       });
     }
 
     if (el.copyWa) {
       el.copyWa.addEventListener('click', () => {
         if (!state.rundown.length) {
-          showToast('Tambahkan lagu ke rundown terlebih dahulu.');
+          showToast('Add songs to the rundown first.');
           return;
         }
-        copyWithFallback(buildRundownText(), 'Rundown berhasil disalin ke clipboard.');
+        copyWithFallback(buildRundownText(), 'The rundown was copied to the clipboard.');
       });
     }
 
     if (el.simulateInject) {
       el.simulateInject.addEventListener('click', () => {
         if (!state.rundown.length) {
-          showToast('Tambahkan lagu ke rundown untuk menjalankan simulasi.');
+          showToast('Add songs to the rundown to run the simulation.');
           return;
         }
-        showToast(`Simulasi selesai: ${state.rundown.length} lagu diproses di browser. Tidak ada perubahan pada ProPresenter.`);
+        showToast(`Simulation complete: ${state.rundown.length} songs processed in the browser. ProPresenter was not changed.`);
       });
     }
 
@@ -803,9 +803,9 @@
         const text = button.dataset.copy;
         if (!text) return;
         const original = button.textContent;
-        const copied = await copyWithFallback(text, 'Perintah berhasil disalin ke clipboard.');
+        const copied = await copyWithFallback(text, 'The command was copied to the clipboard.');
         if (!copied) return;
-        button.textContent = 'Disalin';
+        button.textContent = 'Copied';
         setTimeout(() => {
           button.textContent = original;
         }, 1800);

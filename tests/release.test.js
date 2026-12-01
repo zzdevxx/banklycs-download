@@ -38,7 +38,7 @@ test('API failure keeps the published fallback visible with an accessible source
   assert.equal(result.source, 'fallback');
   assert.equal(result.release.asset, fallback.asset);
   assert.equal(result.verified, true);
-  assert.match(result.message, /disajikan/i);
+  assert.match(result.message, /latest public snapshot is shown/i);
 });
 
 test('a mismatched checksum cannot claim verification', () => {
@@ -201,7 +201,7 @@ test('worker checksum rejects app, tag, name, size, hash, and duplicate ambiguit
     sha256: fallback.sha256
   }]));
   assert.equal(sizeMismatch.source, 'fallback');
-  assert.match(sizeMismatch.message, /ukuran/i);
+  assert.match(sizeMismatch.message, /size/i);
 
   const hashMismatch = contract.resolveRelease('banklycs', apiRelease, workerChecksum(fallback.tag, [{
     name: fallback.asset,
