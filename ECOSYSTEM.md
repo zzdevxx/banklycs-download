@@ -2,7 +2,7 @@
 
 Portal unduhan publik Banklycs. Menyajikan installer dan database lagu yang diterbitkan repo aplikasi.
 
-Dokumen ini adalah kontrak lintas repo. Setiap angka dan hash di sini diambil dari berkas aktual pada 2 Desember 2026.
+Dokumen ini adalah kontrak lintas repo. Setiap angka dan hash di sini diambil dari berkas aktual pada 8 Desember 2026.
 
 ---
 
@@ -28,19 +28,19 @@ Sisi aplikasi: [../banklycs/ECOSYSTEM.md](../banklycs/ECOSYSTEM.md)
 | `index.html` | Teks publik: angka katalog, ukuran, hash, tautan rilis |
 | `tests/` | Pengujian kontrak rilis |
 
-Fallback yang tertanam di `release.js` pada 2 Desember 2026:
+Fallback yang tertanam di `release.js` pada 8 Desember 2026:
 
 | Objek | Tag | Versi | Aset | Ukuran | SHA-256 |
 |:---|:---|:---|:---|---:|:---|
-| installer | `v2.7` | `2.7.0` | `Banklycs-Setup-2.7.0.exe` | 39.884.985 | `95190137a3b50a3347c0c986d3eb148f608924ea4f78c703f280a81df4ed5159` |
-| database | `v2.6` | `2026-11-12T14:55:47Z` | `database_2026-11-12_14-55-47.db` | 111.144.960 | `7ccf6a94b62316b3a76c56a8c0b796de7ec9c1cd4ebc96c86e47a67d2423e287` |
+| installer | `v2.8` | `2.8.0` | `Banklycs-Setup-2.8.0.exe` | 104.896.896 | `e9e4cc3d680cece69782b26f3a0c35890722b062442c7933541e3139f31b689d` |
+| database | `v2.8` | `2026-12-07T19:47:33Z` | `database_2026-12-07_19-47-33.db` | 109.240.320 | `d0c84c929028f5e3673b38bf90f405ac2533763e022330bff15b6bbbc2472f73` |
 
 Alamat layanan yang dipakai portal:
 
 | Layanan | URL |
 |:---|:---|
 | Rilis terbaru | `https://api.github.com/repos/zzdevxx/banklycs/releases/latest` |
-| Rilis database | `https://api.github.com/repos/zzdevxx/banklycs/releases/tags/v2.6` |
+| Rilis database | `https://api.github.com/repos/zzdevxx/banklycs/releases/tags/v2.8` |
 | Checksum terbaru | `https://zzdree.my.id/banklycs/sha256` |
 | Unduhan langsung | `https://zzdree.my.id/banklycs/download/{aset}?tag={tag}` |
 
@@ -53,8 +53,8 @@ Sumber kebenaran angka adalah `D:\ANDREAS\PERSONAL\banklycs`, bukan portal ini.
 | Angka di portal | Sumber |
 |:---|:---|
 | 54.204 lagu | `SELECT COUNT(*) FROM songs` |
-| 106 MiB | ukuran berkas `database/banklycs.db` |
-| 38,04 MB installer | ukuran `desktop/dist/Banklycs-Setup-2.7.0.exe` |
+| 104 MiB | ukuran berkas `database/banklycs.db` |
+| 104,90 MB installer | ukuran `desktop/dist/Banklycs-Setup-2.8.0.exe` |
 | SHA-256 DB | field `sha256` di `database/db_manifest.json` |
 | SHA-256 installer | `release.js` `fallback.sha256` |
 
@@ -78,7 +78,7 @@ node --test tests
 
 | Pemeriksaan | Hasil |
 |:---|:---|
-| `release.js` fallback installer | cocok dengan `desktop/dist/Banklycs-Setup-2.7.0.exe` |
+| `release.js` fallback installer | cocok dengan `desktop/dist/Banklycs-Setup-2.8.0.exe` |
 | `release.js` fallback database | cocok dengan `database/db_manifest.json` |
 | Angka katalog di `index.html` | cocok dengan hitungan DB |
 | Branch | `main`, upstream `github/main` |

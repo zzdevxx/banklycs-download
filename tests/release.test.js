@@ -25,9 +25,9 @@ test('published installer fallback snapshot is internally coherent', () => {
 });
 
 test('published database fallback matches the database manifest', () => {
-  assert.equal(dbFallback.asset, 'database_2026-11-12_14-55-47.db');
-  assert.equal(dbFallback.size, 111144960);
-  assert.equal(dbFallback.sha256, '7ccf6a94b62316b3a76c56a8c0b796de7ec9c1cd4ebc96c86e47a67d2423e287');
+  assert.equal(dbFallback.asset, 'database_2026-12-07_19-47-33.db');
+  assert.equal(dbFallback.size, 109240320);
+  assert.equal(dbFallback.sha256, 'd0c84c929028f5e3673b38bf90f405ac2533763e022330bff15b6bbbc2472f73');
   const urls = contract.buildUrls('banklycs', dbFallback.tag, dbFallback.asset);
   assert.equal(urls.direct, `https://zzdree.my.id/banklycs/download/${dbFallback.asset}?tag=${dbFallback.tag}`);
 });
@@ -54,7 +54,7 @@ test('a mismatched checksum cannot claim verification', () => {
 
 test('tag mismatch on checksum response falls back', () => {
   const result = contract.resolveRelease('banklycs', apiRelease, {
-    tag: 'v2.6',
+    tag: 'v2.7',
     name: fallback.asset,
     sha256: fallback.sha256
   });
@@ -181,7 +181,7 @@ test('worker checksum rejects app, tag, name, size, hash, and duplicate ambiguit
     'banklycs'
   ), null);
 
-  const tagMismatch = contract.resolveRelease('banklycs', apiRelease, workerChecksum('v2.6', [{
+  const tagMismatch = contract.resolveRelease('banklycs', apiRelease, workerChecksum('v2.7', [{
     name: fallback.asset,
     size: fallback.size,
     sha256: fallback.sha256
@@ -190,7 +190,7 @@ test('worker checksum rejects app, tag, name, size, hash, and duplicate ambiguit
   assert.match(tagMismatch.message, /tag/i);
 
   assert.equal(contract.parseChecksum(workerChecksum(fallback.tag, [{
-    name: 'Banklycs-Setup-2.6.0.exe',
+    name: 'Banklycs-Setup-2.7.0.exe',
     size: fallback.size,
     sha256: fallback.sha256
   }]), fallback.asset, 'banklycs'), null);
@@ -218,7 +218,7 @@ test('worker checksum rejects app, tag, name, size, hash, and duplicate ambiguit
 });
 
 test('release controller uses exact GitHub routes and reaches verified ready state', async () => {
-  assert.equal(project.dbApiUrl, 'https://api.github.com/repos/zzdevxx/banklycs/releases/tags/v2.6');
+  assert.equal(project.dbApiUrl, 'https://api.github.com/repos/zzdevxx/banklycs/releases/tags/v2.8');
   const checksumUrl = (tag) => `https://zzdree.my.id/banklycs/sha256?tag=${tag}`;
 
   const installerCalls = [];
@@ -260,8 +260,8 @@ test('release controller uses exact GitHub routes and reaches verified ready sta
 });
 
 test('a newer release selects its own named checksum without claiming snapshot verification', () => {
-  const tag = 'v2.8';
-  const name = 'Banklycs-Setup-2.8.0.exe';
+  const tag = 'v2.9';
+  const name = 'Banklycs-Setup-2.9.0.exe';
   const size = fallback.size + 1;
   const release = {
     tag_name: tag,
