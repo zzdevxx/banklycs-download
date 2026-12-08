@@ -32,8 +32,8 @@ Fallback yang tertanam di `release.js` pada 8 Desember 2026:
 
 | Objek | Tag | Versi | Aset | Ukuran | SHA-256 |
 |:---|:---|:---|:---|---:|:---|
-| installer | `v3.7.0` | `3.7.0` | `Banklycs-Setup-3.7.0.exe` | 121.832.213 | `23b101305f8eb18cac33d0d5ce84196c899224a570fea9afc0ea2e24b6cfdccc` |
-| database | `v3.7.0` | `2026-12-08T07:14:09Z` | `database_2026-12-08_07-14-09.db` | 146.845.696 | `758e432498ea251220535620c32aa51d065d3abdfabd0a62db6341d2bd25e91b` |
+| installer | `v3.8.0` | `3.8.0` | `Banklycs-Setup-3.8.0.exe` | 121.836.387 | `c3bdef39a2ae770148b65d153b8238907472e9721dc15663bdfcddf2a59879d2` |
+| database | `v3.8.0` | `2026-12-08T07:14:09Z` | `database_2026-12-08_07-14-09.db` | 146.845.696 | `758e432498ea251220535620c32aa51d065d3abdfabd0a62db6341d2bd25e91b` |
 
 Alamat layanan yang dipakai portal:
 
@@ -54,7 +54,7 @@ Sumber kebenaran angka adalah `D:\ANDREAS\PERSONAL\banklycs`, bukan portal ini.
 |:---|:---|
 | 54.204 lagu | `SELECT COUNT(*) FROM songs` |
 | 140 MiB | ukuran berkas `database/banklycs.db` |
-| 121,83 MB installer | ukuran `desktop/dist/Banklycs-Setup-3.7.0.exe` |
+| 121,84 MB installer | ukuran `desktop/dist/Banklycs-Setup-3.8.0.exe` |
 | SHA-256 DB | field `sha256` di `database/db_manifest.json` |
 | SHA-256 installer | `release.js` `fallback.sha256` |
 
@@ -78,7 +78,7 @@ node --test tests
 
 | Pemeriksaan | Hasil |
 |:---|:---|
-| `release.js` fallback installer | cocok dengan `desktop/dist/Banklycs-Setup-3.7.0.exe` |
+| `release.js` fallback installer | cocok dengan `desktop/dist/Banklycs-Setup-3.8.0.exe` |
 | `release.js` fallback database | cocok dengan `database/db_manifest.json` |
 | Angka katalog di `index.html` | cocok dengan hitungan DB |
 | Branch | `main`, upstream `github/main` |

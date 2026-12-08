@@ -20,7 +20,7 @@ Portal unduhan resmi dan simulator browser untuk proyek [Banklycs](https://githu
 | Live Simulator Console | Cari lagu, filter kategori, dan pratinjau slide panggung 16:9 dengan kode warna ProPresenter 7 |
 | Rundown Builder | Susun daftar lagu ibadah lalu ekspor ke format WhatsApp lewat clipboard |
 | Sinkronisasi Rilis | `release.js` menarik metadata rilis dari GitHub Releases API dan memverifikasi SHA-256 |
-| Pusat Unduhan | Tautan release, installer `Banklycs-Setup-3.7.0.exe`, dan aset database |
+| Pusat Unduhan | Tautan release, installer `Banklycs-Setup-3.8.0.exe`, dan aset database |
 | Panduan & FAQ | Langkah penggunaan untuk operator proyektor, kompatibilitas Windows 10/11, ProPresenter 7, mode offline |
 
 ## Menjalankan lokal
