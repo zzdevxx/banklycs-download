@@ -55,7 +55,7 @@ Stacked glassmorphism, blurred glow, dan shimmer dihapus dari stylesheet. Identi
 
 ## 5. Simulator dan Kejujuran Konten
 
-- Contoh lagu adalah cuplikan dari database rilis v3.3 yang diverifikasi lewat skema `songs` dan nama berkas nyata.
+- Contoh lagu adalah cuplikan dari database rilis v3.4 yang diverifikasi lewat skema `songs` dan nama berkas nyata.
 - Teks lirik rekaan dan nama berkas yang tidak ditemukan di database dihapus.
 - Semua aksi simulator diberi label simulasi browser dan tidak mengklaim penulisan ke ProPresenter.
 - Klaim waktu seperti `< 2 ms`, `< 20 ms`, `< 1 MS / LAGU`, dan `~1 dtk` dihapus.
@@ -68,7 +68,7 @@ Stacked glassmorphism, blurred glow, dan shimmer dihapus dari stylesheet. Identi
 
 ## 6. Kontrak Download
 
-- Installer memakai rilis publik `v3.3`, berkas `Banklycs-Setup-3.3.0.exe`, `121811986` byte, SHA-256 `330adeedc04a24e97a2be7c1dfe31d6165318d29a76b3fe18edc890d38a47f71`.
+- Installer memakai rilis publik `v3.4`, berkas `Banklycs-Setup-3.4.0.exe`, `121812435` byte, SHA-256 `4e71bbf8ede420cbf60ed2202feae79cbe03f1082e01dced70cb919f36d9a1a7`.
 - Database memakai jalur terpisah: `database_2026-12-08_07-14-09.db`, `146845696` byte, SHA-256 `758e432498ea251220535620c32aa51d065d3abdfabd0a62db6341d2bd25e91b`.
 - Setiap aset memiliki dua tautan eksplisit: halaman GitHub Release dan direct download same-origin.
 - Status metadata, sumber data, dan checksum ditampilkan dalam teks yang dapat dibaca pembaca layar.
