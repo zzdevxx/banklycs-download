@@ -218,7 +218,7 @@ test('worker checksum rejects app, tag, name, size, hash, and duplicate ambiguit
 });
 
 test('release controller uses exact GitHub routes and reaches verified ready state', async () => {
-  assert.equal(project.dbApiUrl, 'https://api.github.com/repos/zzdevxx/banklycs/releases/tags/v2.10');
+  assert.equal(project.dbApiUrl, 'https://api.github.com/repos/zzdevxx/banklycs/releases/tags/v3.0');
   const checksumUrl = (tag) => `https://zzdree.my.id/banklycs/sha256?tag=${tag}`;
 
   const installerCalls = [];
@@ -260,8 +260,8 @@ test('release controller uses exact GitHub routes and reaches verified ready sta
 });
 
 test('a newer release selects its own named checksum without claiming snapshot verification', () => {
-  const tag = 'v2.11';
-  const name = 'Banklycs-Setup-2.11.0.exe';
+  const tag = 'v3.1';
+  const name = 'Banklycs-Setup-3.1.0.exe';
   const size = fallback.size + 1;
   const release = {
     tag_name: tag,

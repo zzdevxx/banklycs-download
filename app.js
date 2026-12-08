@@ -6,7 +6,7 @@
   const STORAGE_KEY = 'banklycs_demo_rundown';
   const DIRECT_BASE = 'https://zzdree.my.id/banklycs/download/';
 
-  // Samples come from the v2.10 release database, not invented lyrics.
+  // Samples come from the v3.0 release database, not invented lyrics.
   const SAMPLE_SONGS = [
     {
       id: 'amazing-grace',
