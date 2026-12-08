@@ -32,15 +32,15 @@ Fallback yang tertanam di `release.js` pada 8 Desember 2026:
 
 | Objek | Tag | Versi | Aset | Ukuran | SHA-256 |
 |:---|:---|:---|:---|---:|:---|
-| installer | `v3.2` | `3.2.0` | `Banklycs-Setup-3.2.0.exe` | 104.889.072 | `af1e988f23a466633a817b141595b966f4e20d3b614a1b8da9699c23e97067c6` |
-| database | `v3.2` | `2026-12-08T04:20:53Z` | `database_2026-12-08_04-20-53.db` | 110.575.616 | `4cd02867481d44d91ab141a30237a31186330075306fe10b97c639e36fa4e423` |
+| installer | `v3.3` | `3.3.0` | `Banklycs-Setup-3.3.0.exe` | 121.811.986 | `330adeedc04a24e97a2be7c1dfe31d6165318d29a76b3fe18edc890d38a47f71` |
+| database | `v3.3` | `2026-12-08T07:14:09Z` | `database_2026-12-08_07-14-09.db` | 146.845.696 | `758e432498ea251220535620c32aa51d065d3abdfabd0a62db6341d2bd25e91b` |
 
 Alamat layanan yang dipakai portal:
 
 | Layanan | URL |
 |:---|:---|
 | Rilis terbaru | `https://api.github.com/repos/zzdevxx/banklycs/releases/latest` |
-| Rilis database | `https://api.github.com/repos/zzdevxx/banklycs/releases/tags/v3.2` |
+| Rilis database | `https://api.github.com/repos/zzdevxx/banklycs/releases/tags/v3.3` |
 | Checksum terbaru | `https://zzdree.my.id/banklycs/sha256` |
 | Unduhan langsung | `https://zzdree.my.id/banklycs/download/{aset}?tag={tag}` |
 
@@ -53,8 +53,8 @@ Sumber kebenaran angka adalah `D:\ANDREAS\PERSONAL\banklycs`, bukan portal ini.
 | Angka di portal | Sumber |
 |:---|:---|
 | 54.204 lagu | `SELECT COUNT(*) FROM songs` |
-| 105 MiB | ukuran berkas `database/banklycs.db` |
-| 104,89 MB installer | ukuran `desktop/dist/Banklycs-Setup-3.2.0.exe` |
+| 140 MiB | ukuran berkas `database/banklycs.db` |
+| 121,81 MB installer | ukuran `desktop/dist/Banklycs-Setup-3.3.0.exe` |
 | SHA-256 DB | field `sha256` di `database/db_manifest.json` |
 | SHA-256 installer | `release.js` `fallback.sha256` |
 
@@ -78,7 +78,7 @@ node --test tests
 
 | Pemeriksaan | Hasil |
 |:---|:---|
-| `release.js` fallback installer | cocok dengan `desktop/dist/Banklycs-Setup-3.2.0.exe` |
+| `release.js` fallback installer | cocok dengan `desktop/dist/Banklycs-Setup-3.3.0.exe` |
 | `release.js` fallback database | cocok dengan `database/db_manifest.json` |
 | Angka katalog di `index.html` | cocok dengan hitungan DB |
 | Branch | `main`, upstream `github/main` |
