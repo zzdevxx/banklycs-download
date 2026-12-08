@@ -32,15 +32,15 @@ Fallback yang tertanam di `release.js` pada 8 Desember 2026:
 
 | Objek | Tag | Versi | Aset | Ukuran | SHA-256 |
 |:---|:---|:---|:---|---:|:---|
-| installer | `v2.9` | `2.9.0` | `Banklycs-Setup-2.9.0.exe` | 104.770.272 | `07fa4bb8cbc5abc34e5833ff97fa2f2a500232b687afb558c164f04decdd2990` |
-| database | `v2.9` | `2026-12-07T20:35:15Z` | `database_2026-12-07_20-35-15.db` | 110.043.136 | `97244659bf83d15f8971d182178f050c1b9c9e2e6aa0a9e97fb82678f1d27740` |
+| installer | `v2.10` | `2.10.0` | `Banklycs-Setup-2.10.0.exe` | 104.887.715 | `e4ed1bb162eca869d344a957287932ecd61e936c856014f90b9978b94c40b8a9` |
+| database | `v2.10` | `2026-12-08T04:20:53Z` | `database_2026-12-08_04-20-53.db` | 110.575.616 | `4cd02867481d44d91ab141a30237a31186330075306fe10b97c639e36fa4e423` |
 
 Alamat layanan yang dipakai portal:
 
 | Layanan | URL |
 |:---|:---|
 | Rilis terbaru | `https://api.github.com/repos/zzdevxx/banklycs/releases/latest` |
-| Rilis database | `https://api.github.com/repos/zzdevxx/banklycs/releases/tags/v2.9` |
+| Rilis database | `https://api.github.com/repos/zzdevxx/banklycs/releases/tags/v2.10` |
 | Checksum terbaru | `https://zzdree.my.id/banklycs/sha256` |
 | Unduhan langsung | `https://zzdree.my.id/banklycs/download/{aset}?tag={tag}` |
 
@@ -54,7 +54,7 @@ Sumber kebenaran angka adalah `D:\ANDREAS\PERSONAL\banklycs`, bukan portal ini.
 |:---|:---|
 | 54.204 lagu | `SELECT COUNT(*) FROM songs` |
 | 105 MiB | ukuran berkas `database/banklycs.db` |
-| 104,77 MB installer | ukuran `desktop/dist/Banklycs-Setup-2.9.0.exe` |
+| 104,89 MB installer | ukuran `desktop/dist/Banklycs-Setup-2.10.0.exe` |
 | SHA-256 DB | field `sha256` di `database/db_manifest.json` |
 | SHA-256 installer | `release.js` `fallback.sha256` |
 
@@ -78,7 +78,7 @@ node --test tests
 
 | Pemeriksaan | Hasil |
 |:---|:---|
-| `release.js` fallback installer | cocok dengan `desktop/dist/Banklycs-Setup-2.9.0.exe` |
+| `release.js` fallback installer | cocok dengan `desktop/dist/Banklycs-Setup-2.10.0.exe` |
 | `release.js` fallback database | cocok dengan `database/db_manifest.json` |
 | Angka katalog di `index.html` | cocok dengan hitungan DB |
 | Branch | `main`, upstream `github/main` |

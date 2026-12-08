@@ -11,21 +11,21 @@
       name: 'Banklycs',
       repo: 'zzdevxx/banklycs',
       apiUrl: 'https://api.github.com/repos/zzdevxx/banklycs/releases/latest',
-      dbApiUrl: 'https://api.github.com/repos/zzdevxx/banklycs/releases/tags/v2.9',
+      dbApiUrl: 'https://api.github.com/repos/zzdevxx/banklycs/releases/tags/v2.10',
       workerLatestUrl: 'https://zzdree.my.id/banklycs/sha256',
       fallback: {
-        tag: 'v2.9',
-        version: '2.9.0',
-        asset: 'Banklycs-Setup-2.9.0.exe',
-        size: 104770272,
-        sha256: '07fa4bb8cbc5abc34e5833ff97fa2f2a500232b687afb558c164f04decdd2990'
+        tag: 'v2.10',
+        version: '2.10.0',
+        asset: 'Banklycs-Setup-2.10.0.exe',
+        size: 104887715,
+        sha256: 'e4ed1bb162eca869d344a957287932ecd61e936c856014f90b9978b94c40b8a9'
       },
       dbFallback: {
-        tag: 'v2.9',
-        version: '2026-12-07T20:35:15Z',
-        asset: 'database_2026-12-07_20-35-15.db',
-        size: 110043136,
-        sha256: '97244659bf83d15f8971d182178f050c1b9c9e2e6aa0a9e97fb82678f1d27740'
+        tag: 'v2.10',
+        version: '2026-12-08T04:20:53Z',
+        asset: 'database_2026-12-08_04-20-53.db',
+        size: 110575616,
+        sha256: '4cd02867481d44d91ab141a30237a31186330075306fe10b97c639e36fa4e423'
       }
     }
   };
