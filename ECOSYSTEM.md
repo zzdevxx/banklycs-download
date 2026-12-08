@@ -32,8 +32,8 @@ Fallback yang tertanam di `release.js` pada 8 Desember 2026:
 
 | Objek | Tag | Versi | Aset | Ukuran | SHA-256 |
 |:---|:---|:---|:---|---:|:---|
-| installer | `v3.5` | `3.5.0` | `Banklycs-Setup-3.5.0.exe` | 121.814.588 | `8887bab35f36ce31369f07afef16893261c34f5cd419a28a74663ea85b98b575` |
-| database | `v3.5` | `2026-12-08T07:14:09Z` | `database_2026-12-08_07-14-09.db` | 146.845.696 | `758e432498ea251220535620c32aa51d065d3abdfabd0a62db6341d2bd25e91b` |
+| installer | `v3.5.0` | `3.5.0` | `Banklycs-Setup-3.5.0.exe` | 121.814.428 | `dbc95d7ef2160ee24a5d6c52fe242c88a86c81e3cace244028405e245037404c` |
+| database | `v3.5.0` | `2026-12-08T07:14:09Z` | `database_2026-12-08_07-14-09.db` | 146.845.696 | `758e432498ea251220535620c32aa51d065d3abdfabd0a62db6341d2bd25e91b` |
 
 Alamat layanan yang dipakai portal:
 

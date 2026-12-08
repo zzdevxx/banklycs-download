@@ -68,7 +68,7 @@ Stacked glassmorphism, blurred glow, dan shimmer dihapus dari stylesheet. Identi
 
 ## 6. Kontrak Download
 
-- Installer memakai rilis publik `v3.5`, berkas `Banklycs-Setup-3.5.0.exe`, `121814588` byte, SHA-256 `8887bab35f36ce31369f07afef16893261c34f5cd419a28a74663ea85b98b575`.
+- Installer memakai rilis publik `v3.5.0`, berkas `Banklycs-Setup-3.5.0.exe`, `121814428` byte, SHA-256 `dbc95d7ef2160ee24a5d6c52fe242c88a86c81e3cace244028405e245037404c`.
 - Database memakai jalur terpisah: `database_2026-12-08_07-14-09.db`, `146845696` byte, SHA-256 `758e432498ea251220535620c32aa51d065d3abdfabd0a62db6341d2bd25e91b`.
 - Setiap aset memiliki dua tautan eksplisit: halaman GitHub Release dan direct download same-origin.
 - Status metadata, sumber data, dan checksum ditampilkan dalam teks yang dapat dibaca pembaca layar.
